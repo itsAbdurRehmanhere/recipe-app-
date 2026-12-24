@@ -55,7 +55,13 @@ app.get("/api/favorites/:userId", async (req, res) => {
     res.status(200).json(userFavorites);
   } catch (error) {
     console.log("Error fetching the favorites", error);
-    res.status(500).json({ error: "Something went wrong" });
+    res.status(500).json({
+      error: "Something went wrong",
+      // show the real reason while developing, never in production
+      ...(ENV.NODE_ENV === "development" && {
+        detail: error.cause?.message || error.message,
+      }),
+    });
   }
 });
 
